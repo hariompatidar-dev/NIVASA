@@ -1,0 +1,27 @@
+<% layout("/layouts/boilerplate") -%>
+<% const pageTitle = "Sign in"; %>
+
+<section class="auth-page">
+  <div class="auth-copy">
+    <p class="eyebrow eyebrow-light">Welcome back</p>
+    <h1>Find your way home.</h1>
+    <p>
+      Sign in to save properties, manage your listings and hear from interested buyers or tenants.
+    </p>
+  </div>
+  <form class="form-panel auth-form" action="/login" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <p class="eyebrow">Your NIVASA account</p>
+    <h2>Sign in</h2>
+    <label class="form-field"
+      ><span>Username</span
+      ><input name="username" type="text" autocomplete="username" maxlength="30" required /></label
+    ><label class="form-field"
+      ><span>Password</span
+      ><input name="password" type="password" autocomplete="current-password" required /></label
+    ><button class="button button-primary button-full" type="submit">
+      Sign in <i class="fa-solid fa-arrow-right"></i>
+    </button>
+    <p class="auth-switch">New to NIVASA? <a href="/signup">Create an account</a></p>
+  </form>
+</section>

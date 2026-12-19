@@ -1,0 +1,44 @@
+<% layout("/layouts/boilerplate") -%>
+<% const pageTitle = "Create account"; %>
+
+<section class="auth-page">
+  <div class="auth-copy">
+    <p class="eyebrow eyebrow-light">A place for every next step</p>
+    <h1>Start your next chapter.</h1>
+    <p>
+      Create an account to save the places you love or share a property with people searching for a
+      home.
+    </p>
+  </div>
+  <form class="form-panel auth-form" action="/signup" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <p class="eyebrow">Join NIVASA</p>
+    <h2>Create your account</h2>
+    <label class="form-field"
+      ><span>Username</span
+      ><input
+        name="username"
+        type="text"
+        autocomplete="username"
+        minlength="3"
+        maxlength="30"
+        required /></label
+    ><label class="form-field"
+      ><span>Email address</span
+      ><input name="email" type="email" autocomplete="email" maxlength="254" required /></label
+    ><label class="form-field"
+      ><span>Password</span
+      ><input
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        minlength="10"
+        maxlength="128"
+        required
+      /><small>Use at least 10 characters.</small></label
+    ><button class="button button-primary button-full" type="submit">
+      Create account <i class="fa-solid fa-arrow-right"></i>
+    </button>
+    <p class="auth-switch">Already have an account? <a href="/login">Sign in</a></p>
+  </form>
+</section>

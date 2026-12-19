@@ -1,0 +1,63 @@
+<article class="property-card">
+  <a class="property-card__image-link" href="/listings/<%= listing._id %>">
+    <img
+      class="property-card__image"
+      src="<%= listing.images?.[0]?.url || listing.image?.url || '/images/property-placeholder.svg' %>"
+      alt="<%= listing.title %>"
+      loading="lazy"
+    />
+    <span class="property-card__badge"
+      ><%= listing.listingType === "rent" ? "For rent" : listing.listingType === "sale" ? "For sale" : "Details needed" %></span
+    >
+  </a>
+  <div class="property-card__content">
+    <%- include("./demoLabel.ejs", { listing }) %>
+    <div class="property-card__topline">
+      <span><%= listing.propertyType || "Property details needed" %></span>
+      <% if (currUser) { %>
+      <% const isSaved = (favouriteIds || []).some((id) => String(id) === String(listing._id)); %>
+      <form
+        method="POST"
+        action="/listings/<%= listing._id %>/favorite<%= isSaved ? '?_method=DELETE' : '' %>"
+      >
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <button
+          class="favorite-button <%= isSaved ? 'is-saved' : '' %>"
+          type="submit"
+          aria-label="<%= isSaved ? 'Remove from favourites' : 'Save to favourites' %>"
+        >
+          <i class="fa-<%= isSaved ? 'solid' : 'regular' %> fa-heart" aria-hidden="true"></i>
+        </button>
+      </form>
+      <% } else { %>
+      <a class="favorite-button" href="/login" aria-label="Sign in to save this property"
+        ><i class="fa-regular fa-heart" aria-hidden="true"></i
+      ></a>
+      <% } %>
+    </div>
+    <a class="property-card__title" href="/listings/<%= listing._id %>"><%= listing.title %></a>
+    <p class="property-card__location">
+      <%= [listing.city, listing.state].filter(Boolean).join(", ") || listing.location %>
+    </p>
+    <p class="property-card__price">
+      <%= formatPrice(listing) %>
+      <% if (listing.listingType === "rent") { %><span>/ month</span><% } %>
+    </p>
+    <div class="property-card__specs">
+      <% if (listing.bedrooms !== undefined && listing.bedrooms !== null) { %><span
+        ><i class="fa-solid fa-bed"></i>
+        <%= listing.bedrooms %>
+        beds</span
+      ><% } %>
+      <% if (listing.bathrooms !== undefined && listing.bathrooms !== null) { %><span
+        ><i class="fa-solid fa-bath"></i>
+        <%= listing.bathrooms %>
+        baths</span
+      ><% } %>
+      <% if (listing.areaSqFt) { %><span
+        ><%= Number(listing.areaSqFt).toLocaleString("en-IN") %>
+        <%= listing.areaUnit === "sqm" ? "m²" : "sq ft" %></span
+      ><% } %>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,32 @@
+<% layout("/layouts/boilerplate") -%><% const pageTitle = "Admin dashboard"; %>
+
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">NIVASA administration</p>
+    <h1>Admin dashboard</h1>
+    <p>Review properties and manage the people using NIVASA.</p>
+  </div>
+</section>
+<div class="admin-stat-grid">
+  <div class="admin-stat">
+    <span>Total users</span><strong><%= stats.users.toLocaleString("en-IN") %></strong>
+  </div>
+  <div class="admin-stat">
+    <span>Total properties</span><strong><%= stats.properties.toLocaleString("en-IN") %></strong>
+  </div>
+  <div class="admin-stat">
+    <span>Approved</span><strong><%= stats.approved.toLocaleString("en-IN") %></strong>
+  </div>
+  <div class="admin-stat admin-stat--warm">
+    <span>Pending review</span><strong><%= stats.pending.toLocaleString("en-IN") %></strong>
+  </div>
+  <div class="admin-stat">
+    <span>Rejected</span><strong><%= stats.rejected.toLocaleString("en-IN") %></strong>
+  </div>
+</div>
+<div class="admin-actions">
+  <a class="button button-primary" href="/admin/properties?status=pending"
+    >Review properties <i class="fa-solid fa-arrow-right"></i></a
+  ><a class="button button-outline" href="/admin/properties">All properties</a
+  ><a class="button button-outline" href="/admin/users">Manage users</a>
+</div>

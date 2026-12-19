@@ -1,0 +1,40 @@
+<% layout("/layouts/boilerplate") -%>
+<% const pageTitle = "Your NIVASA account"; %>
+
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Your space</p>
+    <h1>
+      Welcome,
+      <%= currUser.username %>.
+    </h1>
+    <p>Keep track of your listings, saved homes and conversations with property owners.</p>
+  </div>
+</section>
+<div class="dashboard-grid">
+  <a class="dashboard-card" href="/account/properties"
+    ><span class="dashboard-card__icon"><i class="fa-regular fa-house"></i></span
+    ><strong><%= properties %></strong><span>Your properties</span
+    ><i class="fa-solid fa-arrow-right dashboard-card__arrow"></i
+  ></a>
+  <a class="dashboard-card" href="/favorites"
+    ><span class="dashboard-card__icon"><i class="fa-regular fa-heart"></i></span
+    ><strong><%= savedProperties %></strong><span>Saved properties</span
+    ><i class="fa-solid fa-arrow-right dashboard-card__arrow"></i
+  ></a>
+  <a class="dashboard-card" href="/account/enquiries"
+    ><span class="dashboard-card__icon"><i class="fa-regular fa-envelope"></i></span
+    ><strong><%= enquiries %></strong><span>New enquiries</span
+    ><i class="fa-solid fa-arrow-right dashboard-card__arrow"></i
+  ></a>
+</div>
+<section class="owner-banner account-banner">
+  <div>
+    <p class="eyebrow eyebrow-light">Share a place</p>
+    <h2>Ready to list your property?</h2>
+    <p>Reach people looking for a home in your area.</p>
+    <a class="button button-light" href="/listings/new"
+      >Create a listing <i class="fa-solid fa-arrow-right"></i
+    ></a>
+  </div>
+</section>

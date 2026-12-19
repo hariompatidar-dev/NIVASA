@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Property photo placeholder</title>
+  <desc id="desc">A simple house illustration in warm neutral colors.</desc>
+  <rect width="1200" height="800" fill="#eee4d8"/>
+  <circle cx="980" cy="156" r="86" fill="#d8c0a6" opacity=".55"/>
+  <path d="M0 604c155-58 304-86 455-54 199 42 314 69 472 26 92-25 181-19 273 8v216H0z" fill="#d6c7b5"/>
+  <path d="M344 395 600 197l256 198v272H344z" fill="#f8f4ee" stroke="#8c5038" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M294 409 600 174l306 235" fill="none" stroke="#8c5038" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M527 667V488c0-42 33-75 73-75s73 33 73 75v179" fill="#e9dccb" stroke="#b58a68" stroke-width="11"/>
+  <path d="M398 467h67v67h-67zM734 467h67v67h-67z" fill="#d9b99c" stroke="#b58a68" stroke-width="9"/>
+  <text x="600" y="744" text-anchor="middle" fill="#766c63" font-family="Inter,Arial,sans-serif" font-size="26" letter-spacing="4">NIVASA PROPERTY</text>
+</svg>

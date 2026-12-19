@@ -1,0 +1,22 @@
+<% layout("/layouts/boilerplate") -%>
+<% const pageTitle = "Favourite properties"; %>
+
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Saved for later</p>
+    <h1>Your favourite properties</h1>
+    <p>Homes you saved while looking around.</p>
+  </div>
+</section>
+<% if (listings.length) { %>
+<div class="property-grid">
+  <% for (const listing of listings) { %><%- include("../includes/propertyCard.ejs", { listing, favouriteIds }) %><% } %>
+</div>
+<% } else { %>
+<div class="empty-state">
+  <div class="empty-state__icon"><i class="fa-regular fa-heart"></i></div>
+  <h3>No saved properties yet</h3>
+  <p>When you find a place you like, save it here to come back to it.</p>
+  <a class="button button-outline" href="/listings">Explore properties</a>
+</div>
+<% } %>

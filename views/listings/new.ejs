@@ -1,0 +1,177 @@
+<% layout("/layouts/boilerplate") -%>
+<% const pageTitle = "List a property"; %>
+
+<section class="form-page">
+  <div class="form-page__heading">
+    <p class="eyebrow">Share your place</p>
+    <h1>List a property</h1>
+    <p>Add the details people need to find the right home.</p>
+  </div>
+  <form
+    method="POST"
+    action="/listings"
+    enctype="multipart/form-data"
+    class="form-panel property-form"
+  >
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <h2>Property details</h2>
+    <label class="form-field"
+      ><span>Property title</span
+      ><input
+        name="listing[title]"
+        maxlength="120"
+        minlength="4"
+        placeholder="A bright apartment near the park"
+        required
+    /></label>
+    <label class="form-field"
+      ><span>Description</span
+      ><textarea
+        name="listing[description]"
+        rows="5"
+        minlength="20"
+        maxlength="5000"
+        placeholder="Describe the home, its layout and what makes the location special."
+        required
+      ></textarea>
+    </label>
+    <div class="form-grid form-grid--two">
+      <label class="form-field"
+        ><span>Listing type</span
+        ><select name="listing[listingType]" required>
+          <option value="">Choose one</option>
+          <option value="sale">For sale</option>
+          <option value="rent">For rent</option>
+        </select></label
+      >
+      <label class="form-field"
+        ><span>Property type</span
+        ><select name="listing[propertyType]" required>
+          <option value="">Choose a type</option>
+          <option>Apartment</option>
+          <option>Independent House</option>
+          <option>Villa</option>
+          <option>Plot / Land</option>
+          <option>Commercial Property</option>
+        </select></label
+      >
+      <label class="form-field"
+        ><span>Price</span
+        ><input
+          type="number"
+          name="listing[price]"
+          min="1"
+          step="any"
+          placeholder="e.g. 8500000"
+          required
+      /></label>
+      <label class="form-field"
+        ><span>Furnishing status</span
+        ><select name="listing[furnishingStatus]">
+          <option value="">Not specified</option>
+          <option>Furnished</option>
+          <option>Semi-furnished</option>
+          <option>Unfurnished</option>
+        </select></label
+      >
+    </div>
+    <label class="form-field"><span>Currency</span>
+      <select name="listing[currency]">
+        <% for (const code of currencies) { %>
+          <option value="<%= code %>"><%= code %></option>
+        <% } %>
+      </select>
+    </label>
+    <label class="form-field"><span>Area unit</span>
+      <select name="listing[areaUnit]">
+        <option value="sqft">sq ft</option>
+        <option value="sqm">m²</option>
+      </select>
+    </label>
+    <h2 class="form-section-title">Location</h2>
+    <label class="form-field"
+      ><span>Address or neighbourhood</span
+      ><input name="listing[location]" maxlength="160" placeholder="e.g. Indiranagar" required
+    /></label>
+    <div class="form-grid form-grid--three">
+      <label class="form-field"
+        ><span>City</span><input name="listing[city]" maxlength="100" required
+      /></label>
+      <label class="form-field"
+        ><span>State</span><input name="listing[state]" maxlength="100" required
+      /></label>
+      <label class="form-field"
+        ><span>Country</span><input name="listing[country]" maxlength="100" required
+      /></label>
+    </div>
+    <section class="property-map-section" aria-labelledby="property-map-heading">
+      <div class="property-map-section__heading">
+        <div>
+          <h2 id="property-map-heading">Pin the property location <span>Optional</span></h2>
+          <p>Search the address or click the map to set the property's exact location.</p>
+        </div>
+        <button class="button button-secondary" type="button" data-map-search>
+          Find this area on map
+        </button>
+      </div>
+      <p class="map-picker-status" data-map-status role="status" aria-live="polite">
+        Click the map to place a pin. You can also enter coordinates below.
+      </p>
+      <div class="property-location-map" data-property-map></div>
+      <div class="form-grid form-grid--two map-coordinate-fields">
+        <label class="form-field">
+          <span>Latitude</span>
+          <input type="number" name="listing[latitude]" min="-90" max="90" step="any" />
+        </label>
+        <label class="form-field">
+          <span>Longitude</span>
+          <input type="number" name="listing[longitude]" min="-180" max="180" step="any" />
+        </label>
+      </div>
+    </section>
+    <h2 class="form-section-title">Property specifications <span>Optional</span></h2>
+    <div class="form-grid form-grid--three">
+      <label class="form-field"
+        ><span>Bedrooms</span
+        ><input
+          type="number"
+          name="listing[bedrooms]"
+          min="0"
+          max="100"
+          step="1"
+          placeholder="e.g. 3"
+      /></label>
+      <label class="form-field"
+        ><span>Bathrooms</span
+        ><input
+          type="number"
+          name="listing[bathrooms]"
+          min="0"
+          max="100"
+          step="0.5"
+          placeholder="e.g. 2"
+      /></label>
+      <label class="form-field"
+        ><span>Area</span
+        ><input type="number" name="listing[areaSqFt]" min="1" step="1" placeholder="e.g. 1450"
+      /></label>
+    </div>
+    <h2 class="form-section-title">Property images <span>Optional · up to 8</span></h2>
+    <label class="form-field"
+      ><span>Choose images</span
+      ><input
+        type="file"
+        name="listing[images]"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+      /><small>JPG, PNG or WebP · up to 8 MB per image</small></label
+    >
+    <div class="form-note">
+      <i class="fa-regular fa-circle-check"></i> Your property will be reviewed before it appears in
+      public search.
+    </div>
+    <button class="button button-primary form-submit" type="submit">
+      Submit property <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </form>
+</section>

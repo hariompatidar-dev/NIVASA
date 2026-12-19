@@ -1,0 +1,255 @@
+<% layout("/layouts/boilerplate") -%>
+<% const pageTitle = listing.title; %>
+
+<section class="detail-page">
+    <%- include("../includes/demoLabel.ejs", { listing }) %>
+  <div class="detail-heading">
+    <div>
+      <a class="back-link" href="/listings"
+        ><i class="fa-solid fa-arrow-left"></i> Back to properties</a
+      >
+      <div class="detail-title-row">
+        <h1><%= listing.title %></h1>
+        <span class="status-pill status-<%= listing.approvalStatus || 'pending' %>"
+          ><%= listing.approvalStatus || 'Needs review' %></span
+        >
+      </div>
+      <p>
+        <i class="fa-solid fa-location-dot"></i>
+        <%= [listing.location, listing.city, listing.state, listing.country].filter(Boolean).join(", ") %>
+      </p>
+    </div>
+    <% if (isOwner) { %>
+    <div class="detail-owner-actions">
+      <a class="button button-outline" href="/listings/<%= listing._id %>/edit">Edit property</a>
+      <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" /><button
+          class="button button-danger-outline"
+          type="submit"
+        >
+          Delete
+        </button>
+      </form>
+    </div>
+    <% } %>
+  </div>
+
+  <div class="detail-layout">
+    <div class="detail-main">
+      <div
+        class="detail-gallery <%= propertyImages.length > 1 ? 'detail-gallery--multiple' : '' %>"
+      >
+        <% if (propertyImages.length) { for (const image of propertyImages) { %><img
+          src="<%= image.url %>"
+          alt="<%= listing.title %> property photo"
+        /><% } } else { %><img
+          src="/images/property-placeholder.svg"
+          alt="No photos provided for <%= listing.title %>"
+        /><% } %>
+      </div>
+      <div class="detail-overview">
+        <div>
+          <span class="property-type-label"
+            ><%= listing.propertyType || 'Property details needed' %>
+            ·
+            <%= listing.listingType === 'rent' ? 'For rent' : listing.listingType === 'sale' ? 'For sale' : 'Listing type needed' %></span
+          >
+          <h2>About this property</h2>
+        </div>
+        <% if (currUser && listing.approvalStatus === "approved") { %>
+        <form
+          method="POST"
+          action="/listings/<%= listing._id %>/favorite<%= isFavourite ? '?_method=DELETE' : '' %>"
+        >
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" /><button
+            class="button button-outline"
+            type="submit"
+          >
+            <i class="fa-<%= isFavourite ? 'solid' : 'regular' %> fa-heart"></i>
+            <%= isFavourite ? 'Saved' : 'Save property' %>
+          </button>
+        </form>
+        <% } %>
+      </div>
+      <p class="detail-description"><%= listing.description %></p>
+      <div class="specification-grid">
+        <div>
+          <span><i class="fa-solid fa-bed"></i> Bedrooms</span
+          ><strong><%= listing.bedrooms ?? '—' %></strong>
+        </div>
+        <div>
+          <span><i class="fa-solid fa-bath"></i> Bathrooms</span
+          ><strong><%= listing.bathrooms ?? '—' %></strong>
+        </div>
+        <div>
+          <span><i class="fa-solid fa-ruler-combined"></i> Area</span
+          ><strong
+            ><%= listing.areaSqFt ? `${Number(listing.areaSqFt).toLocaleString('en-IN')} ${listing.areaUnit === 'sqm' ? 'm²' : 'sq ft'}` : '—' %></strong
+          >
+        </div>
+        <div>
+          <span><i class="fa-solid fa-couch"></i> Furnishing</span
+          ><strong><%= listing.furnishingStatus || 'Not specified' %></strong>
+        </div>
+      </div>
+      <div class="location-panel">
+        <h2><%= listing.locationApproximate ? 'Approximate location' : 'Location' %></h2>
+        <p>
+          <%= listing.location %>,
+          <%= listing.city %>,
+          <%= listing.state %>,
+          <%= listing.country %>
+        </p>
+        <div
+          id="map"
+          data-location="<%= listing.location %>"
+          data-city="<%= listing.city %>"
+          data-state="<%= listing.state %>"
+          data-country="<%= listing.country %>"
+          data-latitude="<%= listing.latitude ?? '' %>"
+          data-longitude="<%= listing.longitude ?? '' %>"
+        ></div>
+      </div>
+      <section class="reviews-section">
+        <div class="section-heading section-heading--compact">
+          <div>
+            <p class="eyebrow">Community notes</p>
+            <h2>Property reviews</h2>
+          </div>
+        </div>
+        <% if (currUser && listing.approvalStatus === "approved") { %>
+        <form
+          action="/listings/<%= listing._id %>/reviews"
+          method="POST"
+          class="form-panel review-form"
+        >
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <fieldset class="starability-grow">
+            <input
+              type="radio"
+              id="no-rate"
+              class="input-no-rate"
+              name="review[rating]"
+              value="0"
+              checked
+              aria-label="No rating"
+            /><% for (let rating = 1; rating <= 5; rating++) { %><input
+              type="radio"
+              id="first-rate<%= rating %>"
+              name="review[rating]"
+              value="<%= rating %>"
+              <%= rating === 1 ? 'required' : '' %>
+            /><label
+              for="first-rate<%= rating %>"
+              title="<%= rating %> star<%= rating === 1 ? '' : 's' %>"
+              ><%= rating %>
+              stars</label
+            ><% } %>
+          </fieldset>
+          <label class="form-field"
+            ><span>Your review</span
+            ><textarea
+              name="review[comment]"
+              rows="3"
+              minlength="2"
+              maxlength="1500"
+              required
+            ></textarea></label
+          ><button class="button button-primary" type="submit">Leave a review</button>
+        </form>
+        <% } %>
+        <% if (listing.reviews.length) { %>
+        <div class="review-grid">
+          <% for (const review of listing.reviews) { %>
+          <article class="review-card">
+            <div class="review-card__heading">
+              <strong><%= review.author?.username || 'NIVASA member' %></strong
+              ><span class="review-rating"
+                ><i class="fa-solid fa-star"></i>
+                <%= review.rating %>/5</span
+              >
+            </div>
+            <p><%= review.comment %></p>
+            <% if (currUser && review.author?._id?.equals(currUser._id)) { %>
+            <form
+              method="POST"
+              action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
+            >
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" /><button
+                class="text-link text-link-danger"
+                type="submit"
+              >
+                Delete your review
+              </button>
+            </form>
+            <% } %>
+          </article>
+          <% } %>
+        </div>
+        <% } else { %>
+        <p class="muted-copy">No reviews yet.</p>
+        <% } %>
+      </section>
+    </div>
+
+    <aside class="detail-sidebar">
+      <div class="price-card">
+        <span class="eyebrow">Property price</span
+        ><strong><%= formatPrice(listing) %></strong
+        ><span><%= listing.listingType === 'rent' ? 'per month' : 'sale price' %></span>
+      </div>
+      <div class="owner-card">
+        <p class="eyebrow">Listed by</p>
+        <div class="owner-avatar"><i class="fa-regular fa-user"></i></div>
+        <h3><%= listing.isDemo ? 'NIVASA Demo Collection' : listing.owner?.username || 'Property owner' %></h3>
+        <p><%= listing.isDemo ? 'Illustrative inventory' : 'Property owner' %></p>
+      </div>
+      <% if (!listing.isDemo && listing.approvalStatus === "approved" && !(currUser && listing.owner?._id?.equals(currUser._id))) { %>
+      <form
+        class="form-panel enquiry-form"
+        action="/listings/<%= listing._id %>/enquiries"
+        method="POST"
+      >
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <h2>Interested in this property?</h2>
+        <p>Send a message to the owner and they’ll get back to you.</p>
+        <label class="form-field"
+          ><span>Your name</span
+          ><input
+            name="enquiry[name]"
+            value="<%= currUser?.username || '' %>"
+            maxlength="100"
+            required
+        /></label>
+        <label class="form-field"
+          ><span>Email</span
+          ><input
+            type="email"
+            name="enquiry[email]"
+            value="<%= currUser?.email || '' %>"
+            maxlength="254"
+            required
+        /></label>
+        <label class="form-field"
+          ><span>Phone</span
+          ><input type="tel" name="enquiry[phone]" maxlength="30" autocomplete="tel" required
+        /></label>
+        <label class="form-field"
+          ><span>Message</span
+          ><textarea
+            name="enquiry[message]"
+            rows="4"
+            minlength="10"
+            maxlength="3000"
+            placeholder="Tell the owner what you would like to know."
+            required
+          ></textarea>
+        </label>
+        <button class="button button-primary button-full" type="submit">
+          Send enquiry <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+      <% } %>
+    </aside>
+  </div>
+</section>

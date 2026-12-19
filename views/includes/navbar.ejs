@@ -1,0 +1,59 @@
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="NIVASA home"
+      ><span class="brand-mark">N</span><span>NIVASA</span></a
+    >
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Toggle navigation"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="nav-content" id="primary-nav">
+      <div class="nav-links">
+        <a href="/listings">Explore</a>
+        <a href="/buy">Buy</a>
+        <a href="/rent">Rent</a>
+        <% if (currUser) { %>
+        <a href="/account/properties">My properties</a>
+        <a href="/account/enquiries">Enquiries</a>
+        <% if (currUser.role === "admin") { %><a href="/admin">Admin</a><% } %>
+        <% } %>
+      </div>
+      <form class="nav-search" action="/listings" method="GET" role="search">
+        <label class="visually-hidden" for="nav-q">Search properties</label>
+        <input id="nav-q" type="search" name="q" placeholder="Search homes or locations" />
+        <button type="submit" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </form>
+      <div class="nav-actions">
+        <% if (currUser) { %>
+        <a class="nav-account" href="/account"
+          ><i class="fa-regular fa-circle-user"></i>
+          <%= currUser.username %></a
+        >
+        <form action="/logout" method="POST">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" /><button
+            class="button button-outline button-small"
+            type="submit"
+          >
+            Sign out
+          </button>
+        </form>
+        <% } else { %>
+        <a href="/login">Sign in</a>
+        <a class="button button-primary button-small" href="/signup">Create account</a>
+        <% } %>
+        <a
+          class="button button-owner button-small"
+          href="<%= currUser ? '/listings/new' : '/login' %>"
+          >List your property</a
+        >
+      </div>
+    </div>
+  </nav>
+</header>

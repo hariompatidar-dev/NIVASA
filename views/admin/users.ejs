@@ -1,0 +1,55 @@
+<% layout("/layouts/boilerplate") -%>
+<% const pageTitle = "Manage users"; %>
+
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">NIVASA administration</p>
+    <h1>Manage users</h1>
+    <p>Review accounts and assign administrator access.</p>
+  </div>
+</section>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Joined</th>
+        <th>Role</th>
+        <th>Update role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (const user of users) { %>
+      <tr>
+        <td>
+          <strong><%= user.username %></strong>
+        </td>
+        <td><%= user.email %></td>
+        <td><%= user.createdAt ? new Date(user.createdAt).toLocaleDateString("en-IN") : '—' %></td>
+        <td>
+          <span class="status-pill<%= user.role === 'admin' ? 'status-approved' : '' %>">
+            <%= user.role || 'user' %></span
+          >
+        </td>
+        <td>
+          <% if (!user._id.equals(currUser._id)) { %>
+          <form
+            class="status-form"
+            method="POST"
+            action="/admin/users/<%= user._id %>/role?_method=PATCH"
+          >
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>" /><select name="role">
+              <option value="user" <%= user.role !== 'admin' ? 'selected' : '' %>>User</option>
+              <option value="admin" <%= user.role === 'admin' ? 'selected' : '' %>>
+                Admin
+              </option></select
+            ><button class="button button-outline button-small" type="submit">Save</button>
+          </form>
+          <% } else { %><span class="muted-copy">Current account</span><% } %>
+        </td>
+      </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

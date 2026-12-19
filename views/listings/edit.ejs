@@ -1,0 +1,219 @@
+<% layout("/layouts/boilerplate") -%>
+<% const pageTitle = "Edit property"; %>
+
+<section class="form-page">
+  <div class="form-page__heading">
+    <p class="eyebrow">Keep your listing current</p>
+    <h1>Edit property</h1>
+    <p>Changes to your property will be reviewed before they appear publicly.</p>
+  </div>
+  <form
+    method="POST"
+    action="/listings/<%= listing._id %>?_method=PUT"
+    enctype="multipart/form-data"
+    class="form-panel property-form"
+  >
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <h2>Property details</h2>
+    <label class="form-field"
+      ><span>Property title</span
+      ><input
+        name="listing[title]"
+        value="<%= listing.title %>"
+        maxlength="120"
+        minlength="4"
+        required
+    /></label>
+    <label class="form-field"
+      ><span>Description</span
+      ><textarea name="listing[description]" rows="5" minlength="20" maxlength="5000" required>
+<%= listing.description %></textarea>
+    </label>
+    <div class="form-grid form-grid--two">
+      <label class="form-field"
+        ><span>Listing type</span
+        ><select name="listing[listingType]" required>
+          <option value="sale" <%= listing.listingType === 'sale' ? 'selected' : '' %>>
+            For sale
+          </option>
+          <option value="rent" <%= listing.listingType === 'rent' ? 'selected' : '' %>>
+            For rent
+          </option>
+        </select></label
+      >
+      <label class="form-field"
+        ><span>Property type</span
+        ><select name="listing[propertyType]" required>
+          <% for (const type of ["Apartment", "Independent House", "Villa", "Plot / Land", "Commercial Property"]) { %>
+          <option value="<%= type %>" <%= listing.propertyType === type ? 'selected' : '' %>>
+            <%= type %>
+          </option>
+          <% } %>
+        </select></label
+      >
+      <label class="form-field"
+        ><span>Price</span
+        ><input
+          type="number"
+          name="listing[price]"
+          value="<%= listing.price %>"
+          min="1"
+          step="any"
+          required
+      /></label>
+      <label class="form-field"
+        ><span>Furnishing status</span
+        ><select name="listing[furnishingStatus]">
+          <option value="">Not specified</option>
+          <% for (const status of ["Furnished", "Semi-furnished", "Unfurnished"]) { %>
+          <option
+            value="<%= status %>"
+            <%= listing.furnishingStatus === status ? 'selected' : '' %>
+          >
+            <%= status %>
+          </option>
+          <% } %>
+        </select></label
+      >
+    </div>
+    <label class="form-field"><span>Currency</span>
+      <select name="listing[currency]">
+        <% for (const code of currencies) { %>
+          <option value="<%= code %>" <%= code === (listing.currency || 'INR') ? 'selected' : '' %>><%= code %></option>
+        <% } %>
+      </select>
+    </label>
+    <label class="form-field"><span>Area unit</span>
+      <select name="listing[areaUnit]">
+        <option value="sqft">sq ft</option>
+        <option value="sqm" <%= listing.areaUnit === "sqm" ? "selected" : "" %>>m²</option>
+      </select>
+    </label>
+    <h2 class="form-section-title">Location</h2>
+    <label class="form-field"
+      ><span>Address or neighbourhood</span
+      ><input name="listing[location]" value="<%= listing.location %>" maxlength="160" required
+    /></label>
+    <div class="form-grid form-grid--three">
+      <label class="form-field"
+        ><span>City</span
+        ><input name="listing[city]" value="<%= listing.city %>" maxlength="100" required
+      /></label>
+      <label class="form-field"
+        ><span>State</span
+        ><input name="listing[state]" value="<%= listing.state %>" maxlength="100" required
+      /></label>
+      <label class="form-field"
+        ><span>Country</span
+        ><input name="listing[country]" value="<%= listing.country %>" maxlength="100" required
+      /></label>
+    </div>
+    <section class="property-map-section" aria-labelledby="property-map-heading">
+      <div class="property-map-section__heading">
+        <div>
+          <h2 id="property-map-heading">Pin the property location <span>Optional</span></h2>
+          <p>Search the address or click the map to set the property's exact location.</p>
+        </div>
+        <button class="button button-secondary" type="button" data-map-search>
+          Find this area on map
+        </button>
+      </div>
+      <p class="map-picker-status" data-map-status role="status" aria-live="polite">
+        Click the map to place a pin. You can also enter coordinates below.
+      </p>
+      <div
+        class="property-location-map"
+        data-property-map
+        data-latitude="<%= listing.latitude ?? '' %>"
+        data-longitude="<%= listing.longitude ?? '' %>"
+      ></div>
+      <div class="form-grid form-grid--two map-coordinate-fields">
+        <label class="form-field">
+          <span>Latitude</span>
+          <input
+            type="number"
+            name="listing[latitude]"
+            value="<%= listing.latitude ?? '' %>"
+            min="-90"
+            max="90"
+            step="any"
+          />
+        </label>
+        <label class="form-field">
+          <span>Longitude</span>
+          <input
+            type="number"
+            name="listing[longitude]"
+            value="<%= listing.longitude ?? '' %>"
+            min="-180"
+            max="180"
+            step="any"
+          />
+        </label>
+      </div>
+    </section>
+    <h2 class="form-section-title">Property specifications <span>Optional</span></h2>
+    <div class="form-grid form-grid--three">
+      <label class="form-field"
+        ><span>Bedrooms</span
+        ><input
+          type="number"
+          name="listing[bedrooms]"
+          value="<%= listing.bedrooms ?? '' %>"
+          min="0"
+          max="100"
+          step="1"
+      /></label>
+      <label class="form-field"
+        ><span>Bathrooms</span
+        ><input
+          type="number"
+          name="listing[bathrooms]"
+          value="<%= listing.bathrooms ?? '' %>"
+          min="0"
+          max="100"
+          step="0.5"
+      /></label>
+      <label class="form-field"
+        ><span>Area</span
+        ><input
+          type="number"
+          name="listing[areaSqFt]"
+          value="<%= listing.areaSqFt ?? '' %>"
+          min="1"
+          step="1"
+      /></label>
+    </div>
+    <% if (propertyImages.length) { %>
+    <div class="current-images">
+      <h2>Current images</h2>
+      <div class="current-images__grid">
+        <% for (const image of propertyImages) { %><img
+          src="<%= image.url %>"
+          alt="Current image for <%= listing.title %>"
+          loading="lazy"
+        /><% } %>
+      </div>
+    </div>
+    <% } %>
+    <h2 class="form-section-title">Replace property images <span>Optional · up to 8</span></h2>
+    <label class="form-field"
+      ><span>Choose replacement images</span
+      ><input
+        type="file"
+        name="listing[images]"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+      /><small
+        >Leave empty to keep current images. JPG, PNG or WebP · up to 8 MB each.</small
+      ></label
+    >
+    <div class="form-note">
+      <i class="fa-solid fa-circle-info"></i> This edit will return the property to the approval
+      queue.
+    </div>
+    <button class="button button-primary form-submit" type="submit">
+      Save changes <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </form>
+</section>

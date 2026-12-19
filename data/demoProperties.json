@@ -1,0 +1,1162 @@
+[
+  {
+    "demoSeedKey": "nivasa-indore",
+    "region": "Asia",
+    "title": "Neem Court House",
+    "description": "A shaded verandah leads to a dining room set around a small planted court.",
+    "city": "Indore",
+    "state": "Madhya Pradesh",
+    "country": "India",
+    "location": "Vijay Nagar",
+    "latitude": 22.75,
+    "longitude": 75.89,
+    "listingType": "sale",
+    "propertyType": "Independent House",
+    "currency": "INR",
+    "price": 9200000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "areaSqFt": 1650,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/8824579.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-mumbai",
+    "region": "Asia",
+    "title": "Bandra Corner Flat",
+    "description": "Tall windows wrap the living room and a sliding screen turns the study into a guest nook.",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "country": "India",
+    "location": "Bandra West",
+    "latitude": 19.06,
+    "longitude": 72.83,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "INR",
+    "price": 118000,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "areaSqFt": 840,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/12002390.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-bengaluru",
+    "region": "Asia",
+    "title": "Whitefield Garden Villa",
+    "description": "A sheltered pool deck links the family room to a quiet ground-floor guest suite.",
+    "city": "Bengaluru",
+    "state": "Karnataka",
+    "country": "India",
+    "location": "Whitefield",
+    "latitude": 12.97,
+    "longitude": 77.75,
+    "listingType": "sale",
+    "propertyType": "Villa",
+    "currency": "INR",
+    "price": 38500000,
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "areaSqFt": 3200,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/8134745.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-tokyo",
+    "region": "Asia",
+    "title": "Nakameguro River Studio Loft",
+    "description": "A raised sleeping platform leaves room for a full dining table beside the balcony.",
+    "city": "Tokyo",
+    "state": "Tokyo",
+    "country": "Japan",
+    "location": "Nakameguro",
+    "latitude": 35.64,
+    "longitude": 139.7,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "JPY",
+    "price": 210000,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "areaSqFt": 43,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/19980213.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-kyoto",
+    "region": "Asia",
+    "title": "Nishijin Lantern Townhouse",
+    "description": "Timber screens draw daylight into a narrow two-storey home with a rear tea garden.",
+    "city": "Kyoto",
+    "state": "Kyoto",
+    "country": "Japan",
+    "location": "Nishijin",
+    "latitude": 35.03,
+    "longitude": 135.75,
+    "listingType": "sale",
+    "propertyType": "Independent House",
+    "currency": "JPY",
+    "price": 69500000,
+    "bedrooms": 3,
+    "bathrooms": 1,
+    "areaSqFt": 109,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/18657168.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-bangkok",
+    "region": "Asia",
+    "title": "Thong Lo Sky Flat",
+    "description": "The two bedrooms sit on opposite sides of a lounge with a long skyline window.",
+    "city": "Bangkok",
+    "state": "Bangkok",
+    "country": "Thailand",
+    "location": "Thong Lo",
+    "latitude": 13.73,
+    "longitude": 100.58,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "THB",
+    "price": 43000,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "areaSqFt": 76,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/2988860.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-singapore",
+    "region": "Asia",
+    "title": "Tiong Bahru Walk-up",
+    "description": "A curved balcony and louvred kitchen panels bring breezes through this low-rise apartment.",
+    "city": "Singapore",
+    "state": "Central Region",
+    "country": "Singapore",
+    "location": "Tiong Bahru",
+    "latitude": 1.285,
+    "longitude": 103.83,
+    "listingType": "sale",
+    "propertyType": "Apartment",
+    "currency": "SGD",
+    "price": 1620000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "areaSqFt": 1090,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/3209045.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-bali",
+    "region": "Asia",
+    "title": "Canggu Pool Pavilion",
+    "description": "Open dining under a deep roof connects three private rooms beside a garden pool.",
+    "city": "Bali",
+    "state": "Bali",
+    "country": "Indonesia",
+    "location": "Canggu",
+    "latitude": -8.65,
+    "longitude": 115.14,
+    "listingType": "rent",
+    "propertyType": "Villa",
+    "currency": "IDR",
+    "price": 39000000,
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "areaSqFt": 220,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/28915352.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-london",
+    "region": "Europe",
+    "title": "Islington Brick Terrace",
+    "description": "A bay-fronted sitting room opens through double doors to a bright garden kitchen.",
+    "city": "London",
+    "state": "England",
+    "country": "United Kingdom",
+    "location": "Islington",
+    "latitude": 51.54,
+    "longitude": -0.1,
+    "listingType": "sale",
+    "propertyType": "Independent House",
+    "currency": "GBP",
+    "price": 1390000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "areaSqFt": 1420,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/2343469.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-paris",
+    "region": "Europe",
+    "title": "Batignolles Reading Room Flat",
+    "description": "Built-in bookshelves line a double reception room facing a tree-filled courtyard.",
+    "city": "Paris",
+    "state": "Île-de-France",
+    "country": "France",
+    "location": "Batignolles",
+    "latitude": 48.89,
+    "longitude": 2.32,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "EUR",
+    "price": 2050,
+    "bedrooms": 1,
+    "bathrooms": 1,
+    "areaSqFt": 49,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/18657168.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-rome",
+    "region": "Europe",
+    "title": "Trastevere Roof Apartment",
+    "description": "A spiral stair climbs from the tiled kitchen to a terrace above the rooftops.",
+    "city": "Rome",
+    "state": "Lazio",
+    "country": "Italy",
+    "location": "Trastevere",
+    "latitude": 41.89,
+    "longitude": 12.47,
+    "listingType": "sale",
+    "propertyType": "Apartment",
+    "currency": "EUR",
+    "price": 645000,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "areaSqFt": 94,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/8824579.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-barcelona",
+    "region": "Europe",
+    "title": "Gràcia Gallery Flat",
+    "description": "An enclosed gallery makes a sunny breakfast spot beyond the original patterned floors.",
+    "city": "Barcelona",
+    "state": "Catalonia",
+    "country": "Spain",
+    "location": "Gràcia",
+    "latitude": 41.4,
+    "longitude": 2.16,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "EUR",
+    "price": 1850,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "areaSqFt": 78,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/19980213.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-lisbon",
+    "region": "Europe",
+    "title": "Restelo Hillside Villa",
+    "description": "Stone steps descend from the upper bedrooms to a pool and sheltered outdoor kitchen.",
+    "city": "Lisbon",
+    "state": "Lisbon",
+    "country": "Portugal",
+    "location": "Restelo",
+    "latitude": 38.71,
+    "longitude": -9.21,
+    "listingType": "sale",
+    "propertyType": "Villa",
+    "currency": "EUR",
+    "price": 1570000,
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "areaSqFt": 265,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/20702842.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-amsterdam",
+    "region": "Europe",
+    "title": "De Pijp Garden Maisonette",
+    "description": "A split-level living space leads to a private patio with room for bicycle storage.",
+    "city": "Amsterdam",
+    "state": "North Holland",
+    "country": "Netherlands",
+    "location": "De Pijp",
+    "latitude": 52.35,
+    "longitude": 4.89,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "EUR",
+    "price": 2450,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "areaSqFt": 72,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/3209045.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-berlin",
+    "region": "Europe",
+    "title": "Courtyard Home in Prenzlauer Berg",
+    "description": "High ceilings and broad double doors connect the front salon to a garden-facing office.",
+    "city": "Berlin",
+    "state": "Berlin",
+    "country": "Germany",
+    "location": "Prenzlauer Berg",
+    "latitude": 52.54,
+    "longitude": 13.42,
+    "listingType": "sale",
+    "propertyType": "Apartment",
+    "currency": "EUR",
+    "price": 720000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "areaSqFt": 108,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/2988860.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-zurich",
+    "region": "Europe",
+    "title": "Seefeld Balcony Apartment",
+    "description": "A covered balcony runs the length of the lounge and a separate utility room keeps storage out of sight.",
+    "city": "Zurich",
+    "state": "Zurich",
+    "country": "Switzerland",
+    "location": "Seefeld",
+    "latitude": 47.36,
+    "longitude": 8.55,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "CHF",
+    "price": 3450,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "areaSqFt": 86,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/12002390.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-new-york",
+    "region": "North America",
+    "title": "Park Slope Brownstone",
+    "description": "A parlor floor with tall sash windows sits above a garden suite with its own entrance.",
+    "city": "New York",
+    "state": "New York",
+    "country": "USA",
+    "location": "Park Slope",
+    "latitude": 40.67,
+    "longitude": -73.98,
+    "listingType": "sale",
+    "propertyType": "Independent House",
+    "currency": "USD",
+    "price": 2350000,
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "areaSqFt": 2450,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/2343469.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-los-angeles",
+    "region": "North America",
+    "title": "Silver Lake Pool House",
+    "description": "Wide glass panels fold back from a low-slung lounge to a secluded swimming pool.",
+    "city": "Los Angeles",
+    "state": "California",
+    "country": "USA",
+    "location": "Silver Lake",
+    "latitude": 34.09,
+    "longitude": -118.27,
+    "listingType": "rent",
+    "propertyType": "Villa",
+    "currency": "USD",
+    "price": 7200,
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "areaSqFt": 2280,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/8134745.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-san-francisco",
+    "region": "North America",
+    "title": "Noe Valley Bay Window House",
+    "description": "The front bay frames a reading bench while the rear deck catches afternoon sun.",
+    "city": "San Francisco",
+    "state": "California",
+    "country": "USA",
+    "location": "Noe Valley",
+    "latitude": 37.75,
+    "longitude": -122.43,
+    "listingType": "sale",
+    "propertyType": "Independent House",
+    "currency": "USD",
+    "price": 1890000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "areaSqFt": 1760,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/18657168.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-miami",
+    "region": "North America",
+    "title": "Brickell Skyline Residence",
+    "description": "A corner balcony connects the main bedroom to a living area overlooking the city.",
+    "city": "Miami",
+    "state": "Florida",
+    "country": "USA",
+    "location": "Brickell",
+    "latitude": 25.76,
+    "longitude": -80.19,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "USD",
+    "price": 3900,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "areaSqFt": 1120,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/12002390.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-toronto",
+    "region": "North America",
+    "title": "Leslieville Lane Townhouse",
+    "description": "A mudroom beside the garden gate leads into a kitchen with a broad oak island.",
+    "city": "Toronto",
+    "state": "Ontario",
+    "country": "Canada",
+    "location": "Leslieville",
+    "latitude": 43.66,
+    "longitude": -79.33,
+    "listingType": "sale",
+    "propertyType": "Independent House",
+    "currency": "CAD",
+    "price": 1295000,
+    "bedrooms": 3,
+    "bathrooms": 2.5,
+    "areaSqFt": 1580,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/8824579.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-vancouver",
+    "region": "North America",
+    "title": "Kitsilano Cedar Flat",
+    "description": "A cedar-lined loggia looks into mature trees beside a compact windowed work area.",
+    "city": "Vancouver",
+    "state": "British Columbia",
+    "country": "Canada",
+    "location": "Kitsilano",
+    "latitude": 49.27,
+    "longitude": -123.16,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "CAD",
+    "price": 3250,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "areaSqFt": 815,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/3209045.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-mexico-city",
+    "region": "North America",
+    "title": "Roma Norte Patio Home",
+    "description": "Two bedrooms face an internal patio planted with ferns and shaded by a light pergola.",
+    "city": "Mexico City",
+    "state": "Mexico City",
+    "country": "Mexico",
+    "location": "Roma Norte",
+    "latitude": 19.42,
+    "longitude": -99.16,
+    "listingType": "sale",
+    "propertyType": "Apartment",
+    "currency": "MXN",
+    "price": 8150000,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "areaSqFt": 116,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/19980213.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-montreal",
+    "region": "North America",
+    "title": "Plateau Upper Duplex",
+    "description": "A rear staircase reaches a sunny deck off the kitchen of this upper-floor home.",
+    "city": "Montreal",
+    "state": "Quebec",
+    "country": "Canada",
+    "location": "Le Plateau",
+    "latitude": 45.52,
+    "longitude": -73.58,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "CAD",
+    "price": 2180,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "areaSqFt": 980,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/2988860.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-dubai",
+    "region": "Middle East and Africa",
+    "title": "Ranches Courtyard Villa",
+    "description": "A shaded breakfast terrace faces the pool and a separate family lounge occupies the landing.",
+    "city": "Dubai",
+    "state": "Dubai",
+    "country": "UAE",
+    "location": "Arabian Ranches",
+    "latitude": 25.05,
+    "longitude": 55.27,
+    "listingType": "sale",
+    "propertyType": "Villa",
+    "currency": "AED",
+    "price": 5250000,
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "areaSqFt": 3650,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/20702842.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-abu-dhabi",
+    "region": "Middle East and Africa",
+    "title": "Reem Island Corner Suite",
+    "description": "An open kitchen faces the waterfront windows and both bedrooms have fitted storage.",
+    "city": "Abu Dhabi",
+    "state": "Abu Dhabi",
+    "country": "UAE",
+    "location": "Al Reem Island",
+    "latitude": 24.5,
+    "longitude": 54.41,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "AED",
+    "price": 9600,
+    "bedrooms": 2,
+    "bathrooms": 2.5,
+    "areaSqFt": 1260,
+    "areaUnit": "sqft",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/12002390.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-riyadh",
+    "region": "Middle East and Africa",
+    "title": "Al Malqa Family Villa",
+    "description": "A private reception room sits apart from the family wing and its enclosed pool garden.",
+    "city": "Riyadh",
+    "state": "Riyadh",
+    "country": "Saudi Arabia",
+    "location": "Al Malqa",
+    "latitude": 24.8,
+    "longitude": 46.62,
+    "listingType": "sale",
+    "propertyType": "Villa",
+    "currency": "SAR",
+    "price": 3250000,
+    "bedrooms": 5,
+    "bathrooms": 5,
+    "areaSqFt": 390,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/8134745.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-muscat",
+    "region": "Middle East and Africa",
+    "title": "Qurum Shaded Townhouse",
+    "description": "Deep eaves shelter the upstairs balcony above a paved courtyard and covered parking.",
+    "city": "Muscat",
+    "state": "Muscat",
+    "country": "Oman",
+    "location": "Qurum",
+    "latitude": 23.61,
+    "longitude": 58.48,
+    "listingType": "rent",
+    "propertyType": "Independent House",
+    "currency": "OMR",
+    "price": 740,
+    "bedrooms": 3,
+    "bathrooms": 3,
+    "areaSqFt": 214,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/19980213.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-cape-town",
+    "region": "Middle East and Africa",
+    "title": "Gardens Mountain Outlook",
+    "description": "A broad picture window draws the mountain into a living room with a raised dining corner.",
+    "city": "Cape Town",
+    "state": "Western Cape",
+    "country": "South Africa",
+    "location": "Gardens",
+    "latitude": -33.94,
+    "longitude": 18.41,
+    "listingType": "sale",
+    "propertyType": "Independent House",
+    "currency": "ZAR",
+    "price": 4850000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "areaSqFt": 168,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/1457842.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-nairobi",
+    "region": "Middle East and Africa",
+    "title": "Kilimani Tree Canopy Flat",
+    "description": "A recessed veranda overlooks a leafy courtyard beside a separate laundry area.",
+    "city": "Nairobi",
+    "state": "Nairobi",
+    "country": "Kenya",
+    "location": "Kilimani",
+    "latitude": -1.29,
+    "longitude": 36.78,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "KES",
+    "price": 145000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "areaSqFt": 141,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/8824579.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-marrakech",
+    "region": "Middle East and Africa",
+    "title": "Palmeraie Orchard Villa",
+    "description": "Low garden walls divide the pool terrace from a citrus grove and quiet guest pavilion.",
+    "city": "Marrakech",
+    "state": "Marrakech-Safi",
+    "country": "Morocco",
+    "location": "Palmeraie",
+    "latitude": 31.68,
+    "longitude": -7.97,
+    "listingType": "sale",
+    "propertyType": "Villa",
+    "currency": "MAD",
+    "price": 6200000,
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "areaSqFt": 320,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/28915352.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-cairo",
+    "region": "Middle East and Africa",
+    "title": "Zamalek High Ceiling Apartment",
+    "description": "A long central hall separates three bedrooms from a formal sitting room and balcony.",
+    "city": "Cairo",
+    "state": "Cairo",
+    "country": "Egypt",
+    "location": "Zamalek",
+    "latitude": 30.06,
+    "longitude": 31.22,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "EGP",
+    "price": 47000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "areaSqFt": 172,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/18657168.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-sydney",
+    "region": "Oceania and South America",
+    "title": "Paddington Verandah Terrace",
+    "description": "French doors lead from the main bedroom to a narrow verandah above a planted entry.",
+    "city": "Sydney",
+    "state": "New South Wales",
+    "country": "Australia",
+    "location": "Paddington",
+    "latitude": -33.88,
+    "longitude": 151.23,
+    "listingType": "sale",
+    "propertyType": "Independent House",
+    "currency": "AUD",
+    "price": 2480000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "areaSqFt": 154,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/2343469.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-melbourne",
+    "region": "Oceania and South America",
+    "title": "Fitzroy Warehouse Loft",
+    "description": "Exposed beams span a converted loft with a mezzanine study and steel-framed windows.",
+    "city": "Melbourne",
+    "state": "Victoria",
+    "country": "Australia",
+    "location": "Fitzroy",
+    "latitude": -37.8,
+    "longitude": 144.98,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "AUD",
+    "price": 2950,
+    "bedrooms": 2,
+    "bathrooms": 1,
+    "areaSqFt": 83,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/2988860.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-brisbane",
+    "region": "Oceania and South America",
+    "title": "New Farm Garden House",
+    "description": "A wide timber deck overlooks a pool with a shaded play space below the house.",
+    "city": "Brisbane",
+    "state": "Queensland",
+    "country": "Australia",
+    "location": "New Farm",
+    "latitude": -27.47,
+    "longitude": 153.05,
+    "listingType": "sale",
+    "propertyType": "Independent House",
+    "currency": "AUD",
+    "price": 1920000,
+    "bedrooms": 4,
+    "bathrooms": 3,
+    "areaSqFt": 242,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/8134745.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-auckland",
+    "region": "Oceania and South America",
+    "title": "Grey Lynn Weatherboard Cottage",
+    "description": "A glazed kitchen extension opens onto the lawn behind three front bedrooms.",
+    "city": "Auckland",
+    "state": "Auckland",
+    "country": "New Zealand",
+    "location": "Grey Lynn",
+    "latitude": -36.86,
+    "longitude": 174.73,
+    "listingType": "rent",
+    "propertyType": "Independent House",
+    "currency": "NZD",
+    "price": 3780,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "areaSqFt": 146,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/3209045.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-rio-de-janeiro",
+    "region": "Oceania and South America",
+    "title": "Botanical Garden Pool Retreat",
+    "description": "A tropical courtyard ties the pool pavilion to a double-height dining room.",
+    "city": "Rio de Janeiro",
+    "state": "Rio de Janeiro",
+    "country": "Brazil",
+    "location": "Jardim Botânico",
+    "latitude": -22.96,
+    "longitude": -43.22,
+    "listingType": "sale",
+    "propertyType": "Villa",
+    "currency": "BRL",
+    "price": 4980000,
+    "bedrooms": 4,
+    "bathrooms": 4,
+    "areaSqFt": 335,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/28915352.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-sao-paulo",
+    "region": "Oceania and South America",
+    "title": "Pinheiros Sunset Apartment",
+    "description": "West-facing windows light the open dining area and a sliding divider screens the office.",
+    "city": "São Paulo",
+    "state": "São Paulo",
+    "country": "Brazil",
+    "location": "Pinheiros",
+    "latitude": -23.56,
+    "longitude": -46.69,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "BRL",
+    "price": 6400,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "areaSqFt": 91,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/12002390.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-buenos-aires",
+    "region": "Oceania and South America",
+    "title": "Palermo Courtyard Townhouse",
+    "description": "A tiled passage opens to a central patio with a stair up to a private roof garden.",
+    "city": "Buenos Aires",
+    "state": "Buenos Aires",
+    "country": "Argentina",
+    "location": "Palermo Soho",
+    "latitude": -34.59,
+    "longitude": -58.43,
+    "listingType": "sale",
+    "propertyType": "Independent House",
+    "currency": "ARS",
+    "price": 228000000,
+    "bedrooms": 3,
+    "bathrooms": 2,
+    "areaSqFt": 139,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Semi-furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/18657168.jpg"
+      }
+    ]
+  },
+  {
+    "demoSeedKey": "nivasa-santiago",
+    "region": "Oceania and South America",
+    "title": "Providencia East Balcony Flat",
+    "description": "Morning light reaches the kitchen through a glazed balcony facing the foothills.",
+    "city": "Santiago",
+    "state": "Metropolitan Region",
+    "country": "Chile",
+    "location": "Providencia",
+    "latitude": -33.43,
+    "longitude": -70.61,
+    "listingType": "rent",
+    "propertyType": "Apartment",
+    "currency": "CLP",
+    "price": 890000,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "areaSqFt": 82,
+    "areaUnit": "sqm",
+    "furnishingStatus": "Furnished",
+    "isDemo": true,
+    "locationApproximate": true,
+    "approvalStatus": "approved",
+    "images": [
+      {
+        "url": "/images/demo-properties/19980213.jpg"
+      }
+    ]
+  }
+]

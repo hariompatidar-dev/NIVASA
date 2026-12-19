@@ -1,0 +1,36 @@
+<% layout("/layouts/boilerplate") -%>
+<% const pageTitle = "My properties"; %>
+
+<section class="page-heading page-heading--with-action">
+  <div>
+    <p class="eyebrow">Your listings</p>
+    <h1>My properties</h1>
+    <p>Check approval status and update the details on your properties.</p>
+  </div>
+  <a class="button button-primary" href="/listings/new"
+    >Add a property <i class="fa-solid fa-plus"></i
+  ></a>
+</section>
+<% if (listings.length) { %>
+<div class="property-grid property-grid--account">
+  <% for (const listing of listings) { %>
+  <div>
+    <%- include("../includes/propertyCard.ejs", { listing, favouriteIds: [] }) %>
+    <div class="account-listing-meta">
+      <span class="status-pill status-<%= listing.approvalStatus || 'pending' %>"
+        ><%= listing.approvalStatus || 'Needs review' %></span
+      ><a class="text-link" href="/listings/<%= listing._id %>/edit"
+        >Edit details <i class="fa-solid fa-arrow-right"></i
+      ></a>
+    </div>
+  </div>
+  <% } %>
+</div>
+<% } else { %>
+<div class="empty-state">
+  <div class="empty-state__icon"><i class="fa-regular fa-house"></i></div>
+  <h3>You haven't listed a property yet</h3>
+  <p>Add a few details and your listing will be ready for review.</p>
+  <a class="button button-primary" href="/listings/new">List your property</a>
+</div>
+<% } %>

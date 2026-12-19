@@ -1,0 +1,114 @@
+<% layout("/layouts/boilerplate") -%>
+<% const pageTitle = "Manage properties"; %>
+
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">NIVASA administration</p>
+    <h1>Manage properties</h1>
+    <p>Approve listings before they appear in public search results.</p>
+  </div>
+</section>
+<nav class="admin-tabs">
+  <a
+    class="<%= requestedStatus === 'pending' ? 'is-active' : '' %>"
+    href="/admin/properties?status=pending"
+    >Pending review</a
+  >
+  <a
+    class="<%= requestedStatus === 'approved' ? 'is-active' : '' %>"
+    href="/admin/properties?status=approved"
+    >Approved</a
+  >
+  <a
+    class="<%= requestedStatus === 'rejected' ? 'is-active' : '' %>"
+    href="/admin/properties?status=rejected"
+    >Rejected</a
+  >
+  <a class="<%= requestedStatus === 'all' ? 'is-active' : '' %>" href="/admin/properties"
+    >All properties</a
+  >
+</nav>
+<% if (listings.length) { %>
+<div class="admin-property-list">
+  <% for (const listing of listings) { %>
+  <article class="admin-property-row">
+    <img
+      src="<%= listing.images?.[0]?.url || listing.image?.url || '/images/property-placeholder.svg' %>"
+      alt=""
+    />
+    <div class="admin-property-row__main">
+    <%- include("../includes/demoLabel.ejs", { listing }) %>
+      <div class="admin-property-row__title">
+        <a href="/listings/<%= listing._id %>">
+          <strong><%= listing.title %></strong>
+        </a>
+        <span class="status-pill status-<%= listing.approvalStatus || 'pending' %>">
+          <%= listing.approvalStatus || 'Needs review' %></span
+        ><% if (listing.isFeatured) { %><span class="status-pill status-approved">Featured</span
+        ><% } %>
+      </div>
+      <span
+        ><%= listing.propertyType || 'Legacy property' %>
+        ·
+        <%= listing.listingType || 'Unspecified type' %>
+        · <%= formatPrice(listing) %></span
+      >
+      <span
+        >Owner:
+        <%= listing.owner?.username || 'Unknown' %><% if (listing.owner?.email) { %>·
+        <%= listing.owner.email %><% } %></span
+      >
+    </div>
+    <div class="admin-property-row__actions">
+      <form method="POST" action="/admin/properties/<%= listing._id %>?_method=PATCH">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" /><select
+          name="status"
+          aria-label="Property approval status"
+        >
+          <% for (const status of ["pending", "approved", "rejected"]) { %>
+          <option
+            value="<%= status %>"
+            <%= (listing.approvalStatus || 'pending') === status ? 'selected' : '' %>
+          >
+            <%= status.charAt(0).toUpperCase() + status.slice(1) %>
+          </option>
+          <% } %></select
+        ><button class="button button-outline button-small" type="submit">Update</button>
+      </form>
+      <% if (listing.approvalStatus === 'approved') { %>
+      <form method="POST" action="/admin/properties/<%= listing._id %>/featured?_method=PATCH">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" /><button
+          class="button button-outline button-small"
+          type="submit"
+        >
+          <%= listing.isFeatured ? 'Unfeature' : 'Feature' %>
+        </button>
+      </form>
+      <% } %>
+      <% if (listing.isNivasaCompatible) { %>
+      <form method="POST" action="/admin/properties/<%= listing._id %>?_method=DELETE">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" /><button
+          class="button button-danger-outline button-small"
+          type="submit"
+        >
+          Delete
+        </button>
+      </form>
+      <% } else { %>
+      <span class="status-pill" title="Legacy records are protected from deletion"
+        >Protected legacy record</span
+      >
+      <% } %>
+    </div>
+  </article>
+  <% } %>
+</div>
+<% } else { %>
+<div class="empty-state">
+  <div class="empty-state__icon">
+    <i class="fa-regular fa-circle-check"></i>
+  </div>
+  <h3>No properties in this view</h3>
+  <p>New property submissions will be listed here for review.</p>
+</div>
+<% } %>

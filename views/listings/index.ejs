@@ -1,0 +1,184 @@
+<% layout("/layouts/boilerplate") -%>
+<% const pageTitle = "Explore properties"; %>
+
+<section class="page-heading page-heading--search">
+  <div>
+    <p class="eyebrow">Find your next place</p>
+    <h1>Homes for the way you live.</h1>
+    <p>Search available homes and properties across the places you love.</p>
+  </div>
+  <div class="listing-mode">
+    <a class="<%= filters.listingType === 'sale' ? 'is-active' : '' %>" href="/buy">Buy</a
+    ><a class="<%= filters.listingType === 'rent' ? 'is-active' : '' %>" href="/rent">Rent</a>
+  </div>
+</section>
+
+<form class="filter-panel" action="/listings" method="GET">
+  <div class="filter-grid">
+    <label class="form-field"
+      ><span>Search</span
+      ><input name="q" type="search" value="<%= filters.q %>" placeholder="Title or location"
+    /></label>
+    <label class="form-field"
+      ><span>Buy or rent</span
+      ><select name="listingType">
+        <option value="">Any</option>
+        <option value="sale" <%= filters.listingType === 'sale' ? 'selected' : '' %>>Buy</option>
+        <option value="rent" <%= filters.listingType === 'rent' ? 'selected' : '' %>>Rent</option>
+      </select></label
+    >
+    <label class="form-field"
+      ><span>City / location</span
+      ><input name="location" value="<%= filters.location %>" placeholder="City, state or country"
+    /></label>
+    <label class="form-field"
+      ><span>Property type</span
+      ><select name="propertyType">
+        <option value="">Any type</option>
+        <% for (const type of ["Apartment", "Independent House", "Villa", "Plot / Land", "Commercial Property"]) { %>
+        <option value="<%= type %>" <%= filters.propertyType === type ? 'selected' : '' %>>
+          <%= type %>
+        </option>
+        <% } %>
+      </select></label
+    >
+    <label class="form-field"><span>Currency</span>
+      <select name="currency"><option value="">Any (select for price filters or sorting)</option>
+        <% for (const code of currencies) { %>
+          <option value="<%= code %>" <%= code === (filters.currency) ? 'selected' : '' %>><%= code %></option>
+        <% } %>
+      </select>
+    </label>
+    <label class="form-field"><span>Area unit</span>
+      <select name="areaUnit">
+        <option value="sqft">sq ft</option>
+        <option value="sqm" <%= filters.areaUnit === "sqm" ? "selected" : "" %>>m²</option>
+      </select>
+    </label>
+    <label class="form-field"
+      ><span>Min. price</span
+      ><input
+        type="number"
+        min="1" step="any"
+        name="minPrice"
+        value="<%= filters.minPrice ?? '' %>"
+        placeholder="No minimum"
+    /></label>
+    <label class="form-field"
+      ><span>Max. price</span
+      ><input
+        type="number"
+        min="1" step="any"
+        name="maxPrice"
+        value="<%= filters.maxPrice ?? '' %>"
+        placeholder="No maximum"
+    /></label>
+    <label class="form-field"
+      ><span>Bedrooms</span
+      ><select name="bedrooms">
+        <option value="">Any</option>
+        <% for (const count of [1, 2, 3, 4, 5]) { %>
+        <option value="<%= count %>" <%= filters.bedrooms === count ? 'selected' : '' %>>
+          <%= count %>+
+        </option>
+        <% } %>
+      </select></label
+    >
+    <label class="form-field"
+      ><span>Bathrooms</span
+      ><select name="bathrooms">
+        <option value="">Any</option>
+        <% for (const count of [1, 2, 3, 4, 5]) { %>
+        <option value="<%= count %>" <%= filters.bathrooms === count ? 'selected' : '' %>>
+          <%= count %>+
+        </option>
+        <% } %>
+      </select></label
+    >
+    <label class="form-field"
+      ><span>Furnishing</span
+      ><select name="furnishingStatus">
+        <option value="">Any</option>
+        <% for (const status of ["Furnished", "Semi-furnished", "Unfurnished"]) { %>
+        <option <%= filters.furnishingStatus === status ? 'selected' : '' %>><%= status %></option>
+        <% } %>
+      </select></label
+    >
+    <label class="form-field"
+      ><span>Min. area</span
+      ><input
+        type="number"
+        min="0"
+        name="minArea"
+        value="<%= filters.minArea ?? '' %>"
+        placeholder="No minimum"
+    /></label>
+    <label class="form-field"
+      ><span>Max. area</span
+      ><input
+        type="number"
+        min="0"
+        name="maxArea"
+        value="<%= filters.maxArea ?? '' %>"
+        placeholder="No maximum"
+    /></label>
+    <label class="form-field"
+      ><span>Sort by</span
+      ><select name="sort">
+        <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>Newest</option>
+        <option value="price_asc" <%= filters.sort === 'price_asc' ? 'selected' : '' %>>
+          Price: low to high
+        </option>
+        <option value="price_desc" <%= filters.sort === 'price_desc' ? 'selected' : '' %>>
+          Price: high to low
+        </option>
+      </select></label
+    >
+  </div>
+  <div class="filter-actions">
+    <a class="text-link" href="/listings">Clear filters</a
+    ><button class="button button-primary" type="submit">
+      Show properties <i class="fa-solid fa-arrow-right"></i>
+    </button>
+  </div>
+</form>
+
+<section class="content-section results-section">
+  <div class="section-heading section-heading--compact">
+    <div>
+      <h2>
+        <%= filters.listingType === 'rent' ? 'Places to rent' : filters.listingType === 'sale' ? 'Properties for sale' : 'Available properties' %>
+      </h2>
+      <p class="results-count">
+        <%= total %>
+        <%= total === 1 ? 'property' : 'properties' %>
+      </p>
+    </div>
+  </div>
+  <% if (listings.length) { %>
+  <div class="property-grid">
+    <% for (const listing of listings) { %><%- include("../includes/propertyCard.ejs", { listing, favouriteIds }) %><% } %>
+  </div>
+  <% if (totalPages > 1) { %>
+  <nav class="pagination-bar" aria-label="Property pages">
+    <% if (previousUrl) { %><a class="button button-outline" href="<%= previousUrl %>"
+      ><i class="fa-solid fa-arrow-left"></i> Previous</a
+    ><% } %><span
+      >Page
+      <%= filters.page %>
+      of
+      <%= totalPages %></span
+    ><% if (nextUrl) { %><a class="button button-outline" href="<%= nextUrl %>"
+      >Next <i class="fa-solid fa-arrow-right"></i></a
+    ><% } %>
+  </nav>
+  <% } %>
+  <% } else { %>
+  <div class="empty-state">
+    <div class="empty-state__icon"><i class="fa-regular fa-map"></i></div>
+    <h3>No properties match those filters</h3>
+    <p>Try a nearby area or clear one or two filters to see more options.</p>
+    <a class="button button-outline" href="/listings">Clear filters</a>
+  </div>
+  <% } %>
+</section>
